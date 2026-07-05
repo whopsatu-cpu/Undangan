@@ -1,0 +1,150 @@
+/* =========================================================
+   GAYA PERNIKAHAN (LAYOUT TEMA)
+   File ini menambahkan motif, ornamen, dan pola khas adat
+   di atas struktur & warna dasar dari style.css.
+   Aktif lewat class pada <body>: theme-modern (default),
+   theme-jawa, theme-sunda, theme-bali, theme-minang.
+
+   Prinsip: warna utama/emas/latar tetap dikendalikan lewat
+   Admin > Musik & Tema (CSS variable --c-primary/--c-gold/--c-bg),
+   sementara file ini menambahkan "rasa" khas daerah lewat
+   motif, tekstur, dan bentuk ornamen — bukan sekadar warna.
+========================================================= */
+
+/* ---------- Ornamen pembatas (menggantikan garis+titik default) ---------- */
+body:not(.theme-modern) .ornament svg{ display:none; }
+body:not(.theme-modern) .ornament{
+  position:relative;
+  width:56px; height:56px;
+}
+body:not(.theme-modern) .ornament::before{
+  content:"";
+  position:absolute; inset:0;
+  background-color:var(--c-gold);
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+  -webkit-mask-position:center; mask-position:center;
+  -webkit-mask-size:contain; mask-size:contain;
+}
+#cover .ornament::before{ background-color:var(--c-gold-soft, var(--c-gold)); }
+
+/* Motif Jawa — Gunungan/Kayon wayang */
+body.theme-jawa .ornament::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 C62 4 66 14 64 22 C78 18 92 26 90 40 C100 46 96 60 84 62 C90 74 80 84 64 82 C66 90 58 96 50 96 C42 96 34 90 36 82 C20 84 10 74 16 62 C4 60 0 46 10 40 C8 26 22 18 36 22 C34 14 38 4 50 4 Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 C62 4 66 14 64 22 C78 18 92 26 90 40 C100 46 96 60 84 62 C90 74 80 84 64 82 C66 90 58 96 50 96 C42 96 34 90 36 82 C20 84 10 74 16 62 C4 60 0 46 10 40 C8 26 22 18 36 22 C34 14 38 4 50 4 Z'/%3E%3C/svg%3E");
+}
+
+/* Motif Sunda — Mega Mendung (awan Cirebon) */
+body.theme-sunda .ornament::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 62 C8 44 26 34 42 40 C46 24 70 22 78 40 C94 38 96 58 84 62 C88 76 68 82 56 70 C46 82 26 80 22 66 C10 70 4 66 10 62 Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 62 C8 44 26 34 42 40 C46 24 70 22 78 40 C94 38 96 58 84 62 C88 76 68 82 56 70 C46 82 26 80 22 66 C10 70 4 66 10 62 Z'/%3E%3C/svg%3E");
+}
+
+/* Motif Bali — ukiran pepatran melingkar */
+body.theme-bali .ornament::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 C24 6 8 26 16 48 C21 62 36 60 40 48 C43 36 58 33 64 44 C70 55 60 64 50 58 C42 53 44 42 52 40 C58 38 62 44 60 48' fill='none' stroke='white' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 C24 6 8 26 16 48 C21 62 36 60 40 48 C43 36 58 33 64 44 C70 55 60 64 50 58 C42 53 44 42 52 40 C58 38 62 44 60 48' fill='none' stroke='white' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Motif Minang — atap gonjong rumah gadang */
+body.theme-minang .ornament::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M4 82 C4 50 16 14 28 42 C34 20 44 14 50 32 C56 14 66 20 72 42 C84 14 96 50 96 82 Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M4 82 C4 50 16 14 28 42 C34 20 44 14 50 32 C56 14 66 20 72 42 C84 14 96 50 96 82 Z'/%3E%3C/svg%3E");
+}
+
+/* ---------- Tekstur latar khas tiap adat (halus, tidak mengganggu keterbacaan) ---------- */
+/* Catatan: #cover sudah position:fixed dan #hero sudah position:relative dari style.css,
+   jangan disentuh di sini agar mekanisme overlay "Buka Undangan" tetap utuh. */
+#closing{ position:relative; }
+#cover::after, #hero::after, #closing::after{
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none; opacity:0;
+}
+body:not(.theme-modern) #cover::after,
+body:not(.theme-modern) #hero::after,
+body:not(.theme-modern) #closing::after{ opacity:1; }
+
+/* Jawa: parang diagonal */
+body.theme-jawa #cover::after, body.theme-jawa #hero::after, body.theme-jawa #closing::after{
+  background-image:repeating-linear-gradient(135deg, rgba(200,161,58,.12) 0px, rgba(200,161,58,.12) 2px, transparent 2px, transparent 20px);
+}
+/* Sunda: lapisan awan mega mendung */
+body.theme-sunda #cover::after, body.theme-sunda #hero::after, body.theme-sunda #closing::after{
+  background-image:repeating-radial-gradient(ellipse at 50% -10%, rgba(120,190,190,.16) 0 12px, transparent 12px 30px);
+}
+/* Bali: motif sisik/ukiran atap meru */
+body.theme-bali #cover::after, body.theme-bali #hero::after, body.theme-bali #closing::after{
+  background-image:radial-gradient(circle at 10px 10px, rgba(212,175,55,.16) 8px, transparent 9px);
+  background-size:22px 22px;
+}
+/* Minang: anyaman songket */
+body.theme-minang #cover::after, body.theme-minang #hero::after, body.theme-minang #closing::after{
+  background-image:
+    repeating-linear-gradient(45deg, rgba(212,175,55,.14) 0 2px, transparent 2px 20px),
+    repeating-linear-gradient(-45deg, rgba(212,175,55,.14) 0 2px, transparent 2px 20px);
+}
+
+/* ---------- Motif sudut besar pada Hero (identitas kuat, opacity rendah) ---------- */
+.hero-corner-motif{
+  position:absolute; width:120px; height:120px; z-index:1; opacity:0;
+  background-color:var(--c-gold); pointer-events:none;
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+  -webkit-mask-size:contain; mask-size:contain;
+}
+body:not(.theme-modern) .hero-corner-motif{ opacity:.16; }
+.hero-corner-motif.tl{ top:24px; left:24px; transform:scaleX(-1); }
+.hero-corner-motif.br{ bottom:24px; right:24px; }
+@media (max-width:640px){ .hero-corner-motif{ width:76px; height:76px; } }
+
+body.theme-jawa .hero-corner-motif{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 C62 4 66 14 64 22 C78 18 92 26 90 40 C100 46 96 60 84 62 C90 74 80 84 64 82 C66 90 58 96 50 96 C42 96 34 90 36 82 C20 84 10 74 16 62 C4 60 0 46 10 40 C8 26 22 18 36 22 C34 14 38 4 50 4 Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 C62 4 66 14 64 22 C78 18 92 26 90 40 C100 46 96 60 84 62 C90 74 80 84 64 82 C66 90 58 96 50 96 C42 96 34 90 36 82 C20 84 10 74 16 62 C4 60 0 46 10 40 C8 26 22 18 36 22 C34 14 38 4 50 4 Z'/%3E%3C/svg%3E");
+}
+body.theme-sunda .hero-corner-motif{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 62 C8 44 26 34 42 40 C46 24 70 22 78 40 C94 38 96 58 84 62 C88 76 68 82 56 70 C46 82 26 80 22 66 C10 70 4 66 10 62 Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 62 C8 44 26 34 42 40 C46 24 70 22 78 40 C94 38 96 58 84 62 C88 76 68 82 56 70 C46 82 26 80 22 66 C10 70 4 66 10 62 Z'/%3E%3C/svg%3E");
+}
+body.theme-bali .hero-corner-motif{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 C24 6 8 26 16 48 C21 62 36 60 40 48 C43 36 58 33 64 44 C70 55 60 64 50 58 C42 53 44 42 52 40 C58 38 62 44 60 48' fill='none' stroke='white' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 C24 6 8 26 16 48 C21 62 36 60 40 48 C43 36 58 33 64 44 C70 55 60 64 50 58 C42 53 44 42 52 40 C58 38 62 44 60 48' fill='none' stroke='white' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+body.theme-minang .hero-corner-motif{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M4 82 C4 50 16 14 28 42 C34 20 44 14 50 32 C56 14 66 20 72 42 C84 14 96 50 96 82 Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M4 82 C4 50 16 14 28 42 C34 20 44 14 50 32 C56 14 66 20 72 42 C84 14 96 50 96 82 Z'/%3E%3C/svg%3E");
+}
+
+/* ---------- Judul seksi: aksen bawah bermotif khas ---------- */
+.section-title{ position:relative; padding-bottom:16px; }
+.section-title::after{ content:""; display:none; }
+body:not(.theme-modern) .section-title::after{
+  display:block; position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+  width:34px; height:10px;
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+  -webkit-mask-position:center; mask-position:center;
+  -webkit-mask-size:contain; mask-size:contain;
+  background-color:var(--c-gold);
+}
+body.theme-jawa .section-title::after{
+  -webkit-mask-image:repeating-linear-gradient(135deg, black 0 3px, transparent 3px 6px);
+  mask-image:repeating-linear-gradient(135deg, black 0 3px, transparent 3px 6px);
+}
+body.theme-sunda .section-title::after{
+  -webkit-mask-image:radial-gradient(circle, black 45%, transparent 46%);
+  mask-image:radial-gradient(circle, black 45%, transparent 46%);
+  -webkit-mask-size:10px 10px; mask-size:10px 10px;
+}
+body.theme-bali .section-title::after{
+  -webkit-mask-image:repeating-radial-gradient(circle at 0 50%, black 0 3px, transparent 3px 8px);
+  mask-image:repeating-radial-gradient(circle at 0 50%, black 0 3px, transparent 3px 8px);
+}
+body.theme-minang .section-title::after{
+  -webkit-mask-image:repeating-linear-gradient(45deg, black 0 3px, transparent 3px 6px), repeating-linear-gradient(-45deg, black 0 3px, transparent 3px 6px);
+  mask-image:repeating-linear-gradient(45deg, black 0 3px, transparent 3px 6px), repeating-linear-gradient(-45deg, black 0 3px, transparent 3px 6px);
+}
+
+/* ---------- Kartu acara & galeri: sudut sedikit lebih tegas untuk nuansa adat ---------- */
+body.theme-jawa .event-card, body.theme-jawa .gift-card{ border-radius:2px; }
+body.theme-bali .event-card, body.theme-bali .gift-card{ border-radius:0 18px 0 18px; }
+body.theme-minang .event-card, body.theme-minang .gift-card{ border-radius:14px 14px 0 0; }
+body.theme-sunda .event-card, body.theme-sunda .gift-card{ border-radius:18px; }
+
+/* ---------- Label gaya (dipakai bila ingin menampilkan badge nama adat) ---------- */
+.theme-style-badge{ display:none; }
